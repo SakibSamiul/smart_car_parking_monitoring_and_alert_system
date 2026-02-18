@@ -65,3 +65,33 @@ class ParkingZoneAPIView(APIView):
             ParkingZoneSerializer(zone).data,
             status=status.HTTP_201_CREATED
         )
+
+
+
+class DeviceAPIView(APIView):
+    def get(self, request):
+        zone_id = request.GET.get('zone_id')
+        devices = Device.objects.all()
+        if zone_id:
+            devices = devices.filter(zone_id=zone_id)
+        serializer = DeviceSerializer(devices, many=True)
+        return Response(serializer.data)
+    
+    def post(self, request):
+        serializer = DeviceSerializer(data=request.data)
+        if not serializer.is_valid():
+            return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+        
+        try:
+            zone = ParkingZone.objects.get(id=serializer.validated_data['zone_id'])
+        except ParkingZone.DoesNotExist:
+            return Response({"error": "Parking zone not found"}, status=status.HTTP_400_BAD_REQUEST)
+        
+        device = Device.objects.create(
+            zone=zone,
+            device_code = serializer.validated_data['device_code'],
+            is_active = serializer.validated_data['is_active'],
+            last_seen = serializer.validated_data.get('last_seen', None)
+        )
+        
+        return Response(DeviceSerializer(device).data, status=status.HTTP_201_CREATED)

@@ -18,3 +18,12 @@ class ParkingZoneSerializer(serializers.ModelSerializer):
     
     def get_facility_name(self, obj):
         return obj.facility.name
+    
+    
+class DeviceSerializer(serializers.ModelSerializer):
+    zone_id = serializers.IntegerField(write_only=True)
+    zone_name = serializers.CharField(source='zone.name', read_only=True)
+    
+    class Meta:
+        model = Device
+        fields = ['id', 'device_code', 'is_active', 'last_seen', 'zone_id', 'zone_name']
