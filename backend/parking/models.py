@@ -28,3 +28,37 @@ class Device(models.Model):
     
     def __str__(self):
         return self.device_code
+
+
+class Telemetry(models.Model):
+    device = models.ForeignKey(Device, on_delete=models.CASCADE)
+    voltage = models.FloatField()
+    current = models.FloatField()
+    power_factor = models.FloatField()
+    timestamp = models.DateTimeField()
+    
+    class Meta:
+        unique_together = ('device', 'timestamp')
+        
+    def power(self):
+        return self.voltage * self.current * self.power_factor
+
+
+class ParkingLog(models.Model):
+    device = models.ForeignKey(Device, on_delete=models.CASCADE)
+    is_occupied = models.BooleanField()
+    timestamp = models.DateTimeField()
+    
+
+class Alert(models.Model):
+    SEVERITY_CHOICES = [
+        ('INFO', 'INFO'),
+        ('WARNING', 'WARNING'),
+        ('CRITICAL', 'CRITICAL'),
+    ]
+
+    device = models.ForeignKey(Device, on_delete=models.CASCADE)
+    message = models.TextField()
+    severity = models.CharField(max_length=20, choices=SEVERITY_CHOICES)
+    is_active = models.BooleanField(default=True)
+    created_at = models.DateTimeField(auto_now_add=True)
