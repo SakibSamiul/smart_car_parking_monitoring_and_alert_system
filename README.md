@@ -9,7 +9,7 @@ The backend is responsible for **data ingestion, monitoring, alerting, and repor
 
 ---
 
-## 🛠 Tech Stack
+## Tech Stack
 
 - **Backend:** Django, Django REST Framework  
 - **Database:** SQLite (for development)  
@@ -17,9 +17,9 @@ The backend is responsible for **data ingestion, monitoring, alerting, and repor
 
 ---
 
-## ✅ Features Implemented So Far
+##  Features Implemented So Far
 
-### 1️⃣ Core Data Models (Completed)
+###  Core Data Models (Completed)
 
 The following models have been fully designed and implemented:
 
@@ -40,13 +40,9 @@ The following models have been fully designed and implemented:
   - Stores alerts with severity levels (INFO / WARNING / CRITICAL)
   - Supports active/inactive state
 
-✔ Clean relational design  
-✔ Proper foreign key usage  
-✔ Constraints for data integrity  
-
 ---
 
-### 2️⃣ API Foundations (Completed)
+###  API Foundations (Completed)
 
 - Django REST Framework setup
 - App-level API routing (`/api/`)
@@ -56,7 +52,7 @@ The following models have been fully designed and implemented:
 
 ---
 
-### 3️⃣ Parking Zone API (Completed)
+### Parking Zone API (Completed)
 
 - **GET /api/zones/**
   - Lists all parking zones
@@ -71,7 +67,7 @@ The following models have been fully designed and implemented:
 
 ---
 
-## 🚧 Features In Progress
+## Features In Progress
 
 - **Device API**
   - Device listing & registration
@@ -79,7 +75,7 @@ The following models have been fully designed and implemented:
 
 ---
 
-## ⏳ Planned Features (Next Steps)
+## Planned Features (Next Steps)
 
 ### Backend
 - Telemetry ingestion API (single & bulk)
@@ -102,7 +98,7 @@ The following models have been fully designed and implemented:
 
 ---
 
-## 🧠 Design Decisions
+## Design Decisions
 
 - **Step-by-step development**
   - Each feature is implemented fully before moving to the next
@@ -115,7 +111,7 @@ The following models have been fully designed and implemented:
 
 ---
 
-## ▶️ Setup Instructions
+## Setup Instructions
 
 ```bash
 # Create virtual environment
